@@ -7,534 +7,561 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#14120F;
-    --ink-2:#1B1814;
-    --paper:#F2EEE4;
-    --paper-dim:#B9B3A4;
-    --cobalt:#3B5BFF;
-    --cobalt-dim:#8FA0E8;
-    --sage:#9CB79E;
-    --line: rgba(242,238,228,0.14);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--ink);
-    color:var(--paper);
-    font-family:'Space Grotesk', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--cobalt); color:var(--paper);}
-  a{color:inherit; text-decoration:none;}
-  .wrap{max-width:920px; margin:0 auto; padding:0 32px;}
-
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{outline:2px solid var(--cobalt-dim); outline-offset:3px;}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important; transition:none !important;}
-    html{scroll-behavior:auto;}
-  }
-
-  /* ---------- NAV ---------- */
-  header.nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    background:linear-gradient(180deg, rgba(20,18,15,0.92), rgba(20,18,15,0));
-    padding:22px 0 40px;
-  }
-  .nav-inner{display:flex; justify-content:space-between; align-items:center;}
-  .nav-mark{font-family:'Fraunces', serif; font-size:19px; letter-spacing:0.02em;}
-  .nav-mark span{color:var(--cobalt-dim);}
-  nav.links{display:flex; gap:28px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper-dim);}
-  nav.links a{transition:color .2s ease;}
-  nav.links a:hover{color:var(--paper);}
-
-  /* ---------- HERO ---------- */
-  .hero{
-    min-height:100vh;
-    display:flex; flex-direction:column; justify-content:center;
-    padding-top:120px; padding-bottom:80px;
-    position:relative;
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--sage); margin-bottom:22px;
-    display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--sage); display:inline-block;}
-  h1.name{
-    font-family:'Fraunces', serif; font-weight:500;
-    font-size:clamp(46px, 8vw, 84px);
-    line-height:1.03; letter-spacing:-0.01em;
-    max-width:820px;
-  }
-  h1.name em{font-style:italic; color:var(--cobalt-dim); font-weight:400;}
-  .role{
-    margin-top:22px; font-size:clamp(17px, 2.2vw, 21px); color:var(--paper-dim);
-    max-width:640px; font-weight:400;
-  }
-  .hero-meta{
-    margin-top:44px; display:flex; flex-wrap:wrap; gap:14px 28px;
-    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--paper-dim);
-  }
-  .hero-meta a{border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s ease, color .2s ease;}
-  .hero-meta a:hover{color:var(--paper); border-color:var(--cobalt-dim);}
-
-  /* signature: graph line connecting the pipeline stages */
-  .pipeline{
-    margin-top:64px;
-    display:flex; align-items:center; gap:0;
-    max-width:760px; flex-wrap:wrap;
-  }
-  .pipeline .node{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper);
-    border:1px solid var(--line); border-radius:20px;
-    padding:7px 16px; white-space:nowrap; background:var(--ink-2);
-  }
-  .pipeline .edge{
-    flex:1 1 24px; height:1px; min-width:20px;
-    background:repeating-linear-gradient(90deg, var(--cobalt-dim) 0 6px, transparent 6px 11px);
-    position:relative;
-  }
-
-  /* ---------- SECTION SHARED ---------- */
-  section{padding:110px 0; border-top:1px solid var(--line); scroll-margin-top:100px;}
-  .sec-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:56px; gap:24px; flex-wrap:wrap;}
-  .sec-label{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--cobalt-dim);}
-  h2.sec-title{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(30px, 4vw, 42px); margin-top:8px;}
-  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in{opacity:1; transform:translateY(0);}
-
-  /* ---------- ABOUT ---------- */
-  .about-text{max-width:700px; font-size:18px; color:var(--paper-dim);}
-  .about-text strong{color:var(--paper); font-weight:500;}
-
-  /* ---------- EXPERIENCE / TIMELINE ---------- */
-  .timeline{position:relative; padding-left:28px;}
-  .timeline::before{
-    content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px;
-    background:var(--line);
-  }
-  .tl-item{position:relative; padding-bottom:46px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:''; position:absolute; left:-33px; top:6px; width:9px; height:9px;
-    border-radius:50%; background:var(--cobalt); box-shadow:0 0 0 4px var(--ink), 0 0 0 5px var(--line);
-  }
-  .tl-role{font-family:'Fraunces', serif; font-size:22px; font-weight:500;}
-  .tl-org{color:var(--cobalt-dim); font-family:'IBM Plex Mono', monospace; font-size:13px; margin-top:4px;}
-  .tl-when{color:var(--paper-dim); font-family:'IBM Plex Mono', monospace; font-size:12px; margin-top:2px;}
-  .tl-body{margin-top:16px; max-width:640px;}
-  .tl-body li{list-style:none; position:relative; padding-left:18px; margin-bottom:10px; color:var(--paper-dim);}
-  .tl-body li::before{content:'—'; position:absolute; left:0; color:var(--sage);}
-  .tl-stack{margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); opacity:0.85;}
-
-  /* ---------- PROJECTS ---------- */
-  .projects{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
-  .project{background:var(--ink); padding:36px 32px; position:relative; overflow:hidden;}
-  .project::before{
-    content:''; position:absolute; left:0; top:0; height:2px; width:0%;
-    background:linear-gradient(90deg, var(--cobalt), var(--sage));
-    transition:width .5s ease;
-  }
-  .project:hover::before{width:100%;}
-  .p-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
-  .p-title{font-family:'Fraunces', serif; font-size:24px; font-weight:500;}
-  .p-when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); white-space:nowrap; margin-top:6px;}
-  .p-sub{color:var(--cobalt-dim); font-family:'IBM Plex Mono', monospace; font-size:13px; margin-top:10px; max-width:600px;}
-  .p-body{margin-top:18px; max-width:660px;}
-  .p-body li{list-style:none; position:relative; padding-left:18px; margin-bottom:10px; color:var(--paper-dim);}
-  .p-body li::before{content:'—'; position:absolute; left:0; color:var(--sage);}
-  .p-stack{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px;}
-  .tag{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.02em;
-    border:1px solid var(--line); border-radius:20px; padding:5px 12px; color:var(--paper-dim);
-  }
-  .p-link{
-    display:inline-flex; align-items:center; gap:7px;
-    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim);
-    border-bottom:1px solid var(--line); padding-bottom:3px; margin-top:22px;
-    transition:border-color .2s ease, color .2s ease;
-  }
-  .p-link:hover{border-color:var(--cobalt-dim); color:var(--paper);}
-  .p-link svg{width:13px; height:13px; flex-shrink:0;}
-
-  /* expandable architecture panel (TalentFlow) */
-  .p-detail{margin-top:26px; border-top:1px solid var(--line); padding-top:24px;}
-  .p-detail-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
-  .flow{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper-dim);
-    background:var(--ink-2); border:1px solid var(--line); border-radius:8px;
-    padding:18px 20px; line-height:2; overflow-x:auto; white-space:pre;
-  }
-  .flow .stg{color:var(--paper);}
-  .flow .arr{color:var(--cobalt-dim);}
-  .agent-table{width:100%; border-collapse:collapse; margin-top:18px; font-size:13.5px;}
-  .agent-table th{
-    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
-    letter-spacing:0.06em; color:var(--sage); font-weight:400; padding:0 14px 10px 0; border-bottom:1px solid var(--line);
-  }
-  .agent-table td{padding:12px 14px 12px 0; border-bottom:1px solid var(--line); color:var(--paper-dim); vertical-align:top;}
-  .agent-table td:first-child{color:var(--paper); font-family:'IBM Plex Mono', monospace; font-size:12.5px; white-space:nowrap;}
-  .agent-table tr:last-child td{border-bottom:none;}
-  .repo-structure{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper-dim);
-    background:var(--ink-2); border:1px solid var(--line); border-radius:8px;
-    padding:18px 20px; line-height:1.85; overflow-x:auto; white-space:pre; margin-top:14px;
-  }
-  .repo-structure .hi{color:var(--paper);}
-  .bias-list{margin-top:14px; max-width:640px;}
-  .bias-list li{list-style:none; counter-increment:bias; position:relative; padding-left:26px; margin-bottom:10px; color:var(--paper-dim); font-size:14.5px;}
-  .bias-list{counter-reset:bias;}
-  .bias-list li::before{content:counter(bias); position:absolute; left:0; top:0; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--cobalt-dim);}
-
-  /* ---------- SKILLS ---------- */
-  .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:36px 48px;}
-  .skill-group-title{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
-  .skill-list{color:var(--paper-dim); font-size:15px; line-height:1.9;}
-
-  /* ---------- EDUCATION / CERTS ---------- */
-  .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:60px;}
-  .edu-item{margin-bottom:32px;}
-  .edu-item:last-child{margin-bottom:0;}
-  .edu-school{font-family:'Fraunces', serif; font-size:20px; font-weight:500;}
-  .edu-deg{color:var(--paper-dim); font-size:15px; margin-top:4px;}
-  .edu-when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); margin-top:6px;}
-  .edu-score{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim); margin-top:6px;}
-  .cert-item{border-top:1px solid var(--line); padding:16px 0;}
-  .cert-item:first-child{border-top:none; padding-top:0;}
-  .cert-name{font-size:15px; color:var(--paper);}
-  .cert-org{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); margin-top:4px;}
-
-  /* ---------- CONTACT / FOOTER ---------- */
-  footer{padding:110px 0 60px; scroll-margin-top:100px;}
-  .contact-title{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(34px, 6vw, 58px); max-width:700px;}
-  .contact-links{margin-top:40px; display:flex; flex-wrap:wrap; gap:16px 40px;}
-  .contact-links a{
-    font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--paper);
-    border-bottom:1px solid var(--line); padding-bottom:4px; transition:border-color .2s ease, color .2s ease;
-  }
-  .contact-links a:hover{border-color:var(--cobalt-dim); color:var(--cobalt-dim);}
-  .foot-note{margin-top:80px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
-
-  @media (max-width:760px){
-    .wrap{padding:0 22px;}
-    nav.links{display:none;}
-    .two-col, .skills-grid{grid-template-columns:1fr;}
-    section{padding:80px 0;}
-    .pipeline{gap:10px;}
-  }
+:root{
+--ink:#14120F;
+--ink-2:#1B1814;
+--paper:#F2EEE4;
+--paper-dim:#B9B3A4;
+--cobalt:#3B5BFF;
+--cobalt-dim:#8FA0E8;
+--sage:#9CB79E;
+--line: rgba(242,238,228,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+background:var(--ink);
+color:var(--paper);
+font-family:'Space Grotesk', sans-serif;
+line-height:1.6;
+-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cobalt); color:var(--paper);}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:920px; margin:0 auto; padding:0 32px;}
+/* focus visibility */
+a:focus-visible, button:focus-visible{outline:2px solid var(--cobalt-dim); outline-offset:3px;}
+@media (prefers-reduced-motion: reduce){
+*{animation:none !important; transition:none !important;}
+html{scroll-behavior:auto;}
+}
+/* ---------- NAV ---------- */
+header.nav{
+position:fixed; top:0; left:0; right:0; z-index:50;
+background:linear-gradient(180deg, rgba(20,18,15,0.92), rgba(20,18,15,0));
+padding:22px 0 40px;
+}
+.nav-inner{display:flex; justify-content:space-between; align-items:center;}
+.nav-mark{font-family:'Fraunces', serif; font-size:19px; letter-spacing:0.02em;}
+.nav-mark span{color:var(--cobalt-dim);}
+nav.links{display:flex; gap:28px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper-dim);}
+nav.links a{transition:color .2s ease;}
+nav.links a:hover{color:var(--paper);}
+/* ---------- HERO ---------- */
+.hero{
+min-height:100vh;
+display:flex; flex-direction:column; justify-content:center;
+padding-top:120px; padding-bottom:80px;
+position:relative;
+}
+.eyebrow{
+font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+text-transform:uppercase; color:var(--sage); margin-bottom:22px;
+display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--sage); display:inline-block;}
+h1.name{
+font-family:'Fraunces', serif; font-weight:500;
+font-size:clamp(46px, 8vw, 84px);
+line-height:1.03; letter-spacing:-0.01em;
+max-width:820px;
+}
+h1.name em{font-style:italic; color:var(--cobalt-dim); font-weight:400;}
+.role{
+margin-top:22px; font-size:clamp(17px, 2.2vw, 21px); color:var(--paper-dim);
+max-width:640px; font-weight:400;
+}
+.hero-meta{
+margin-top:44px; display:flex; flex-wrap:wrap; gap:14px 28px;
+font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--paper-dim);
+}
+.hero-meta a{border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s ease, color .2s ease;}
+.hero-meta a:hover{color:var(--paper); border-color:var(--cobalt-dim);}
+/* signature: graph line connecting the pipeline stages */
+.pipeline{
+margin-top:64px;
+display:flex; align-items:center; gap:0;
+max-width:760px; flex-wrap:wrap;
+}
+.pipeline .node{
+font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper);
+border:1px solid var(--line); border-radius:20px;
+padding:7px 16px; white-space:nowrap; background:var(--ink-2);
+}
+.pipeline .edge{
+flex:1 1 24px; height:1px; min-width:20px;
+background:repeating-linear-gradient(90deg, var(--cobalt-dim) 0 6px, transparent 6px 11px);
+position:relative;
+}
+/* ---------- SECTION SHARED ---------- */
+section{padding:110px 0; border-top:1px solid var(--line); scroll-margin-top:100px;}
+.sec-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:56px; gap:24px; flex-wrap:wrap;}
+.sec-label{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--cobalt-dim);}
+h2.sec-title{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(30px, 4vw, 42px); margin-top:8px;}
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+/* ---------- EXPERIENCE / TIMELINE ---------- */
+.timeline{position:relative; padding-left:28px;}
+.timeline::before{
+content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px;
+background:var(--line);
+}
+.tl-item{position:relative; padding-bottom:46px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+content:''; position:absolute; left:-33px; top:6px; width:9px; height:9px;
+border-radius:50%; background:var(--cobalt); box-shadow:0 0 0 4px var(--ink), 0 0 0 5px var(--line);
+}
+.tl-role{font-family:'Fraunces', serif; font-size:22px; font-weight:500;}
+.tl-org{color:var(--cobalt-dim); font-family:'IBM Plex Mono', monospace; font-size:13px; margin-top:4px;}
+.tl-when{color:var(--paper-dim); font-family:'IBM Plex Mono', monospace; font-size:12px; margin-top:2px;}
+.tl-body{margin-top:16px; max-width:640px;}
+.tl-body li{list-style:none; position:relative; padding-left:18px; margin-bottom:10px; color:var(--paper-dim);}
+.tl-body li::before{content:'—'; position:absolute; left:0; color:var(--sage);}
+.tl-stack{margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); opacity:0.85;}
+/* ---------- PROJECTS ---------- */
+.projects{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
+.project{background:var(--ink); padding:36px 32px; position:relative; overflow:hidden;}
+.project::before{
+content:''; position:absolute; left:0; top:0; height:2px; width:0%;
+background:linear-gradient(90deg, var(--cobalt), var(--sage));
+transition:width .5s ease;
+}
+.project:hover::before{width:100%;}
+.p-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
+.p-title{font-family:'Fraunces', serif; font-size:24px; font-weight:500;}
+.p-when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); white-space:nowrap; margin-top:6px;}
+.p-sub{color:var(--cobalt-dim); font-family:'IBM Plex Mono', monospace; font-size:13px; margin-top:10px; max-width:600px;}
+.p-body{margin-top:18px; max-width:660px;}
+.p-body li{list-style:none; position:relative; padding-left:18px; margin-bottom:10px; color:var(--paper-dim);}
+.p-body li::before{content:'—'; position:absolute; left:0; color:var(--sage);}
+.p-stack{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px;}
+.tag{
+font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.02em;
+border:1px solid var(--line); border-radius:20px; padding:5px 12px; color:var(--paper-dim);
+}
+.p-link{
+display:inline-flex; align-items:center; gap:7px;
+font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim);
+border-bottom:1px solid var(--line); padding-bottom:3px; margin-top:22px;
+transition:border-color .2s ease, color .2s ease;
+}
+.p-link:hover{border-color:var(--cobalt-dim); color:var(--paper);}
+.p-link svg{width:13px; height:13px; flex-shrink:0;}
+/* expandable architecture panel (TalentFlow) */
+.p-detail{margin-top:26px; border-top:1px solid var(--line); padding-top:24px;}
+.p-detail-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
+.flow{
+font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper-dim);
+background:var(--ink-2); border:1px solid var(--line); border-radius:8px;
+padding:18px 20px; line-height:2; overflow-x:auto; white-space:pre;
+}
+.flow .stg{color:var(--paper);}
+.flow .arr{color:var(--cobalt-dim);}
+.agent-table{width:100%; border-collapse:collapse; margin-top:18px; font-size:13.5px;}
+.agent-table th{
+text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+letter-spacing:0.06em; color:var(--sage); font-weight:400; padding:0 14px 10px 0; border-bottom:1px solid var(--line);
+}
+.agent-table td{padding:12px 14px 12px 0; border-bottom:1px solid var(--line); color:var(--paper-dim); vertical-align:top;}
+.agent-table td:first-child{color:var(--paper); font-family:'IBM Plex Mono', monospace; font-size:12.5px; white-space:nowrap;}
+.agent-table tr:last-child td{border-bottom:none;}
+.repo-structure{
+font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper-dim);
+background:var(--ink-2); border:1px solid var(--line); border-radius:8px;
+padding:18px 20px; line-height:1.85; overflow-x:auto; white-space:pre; margin-top:14px;
+}
+.repo-structure .hi{color:var(--paper);}
+.bias-list{margin-top:14px; max-width:640px;}
+.bias-list li{list-style:none; counter-increment:bias; position:relative; padding-left:26px; margin-bottom:10px; color:var(--paper-dim); font-size:14.5px;}
+.bias-list{counter-reset:bias;}
+.bias-list li::before{content:counter(bias); position:absolute; left:0; top:0; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--cobalt-dim);}
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:36px 48px;}
+.skill-group-title{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
+.skill-list{color:var(--paper-dim); font-size:15px; line-height:1.9;}
+/* ---------- GITHUB ACTIVITY ---------- */
+.gh-card{border:1px solid var(--line); border-radius:8px; padding:28px 26px; background:var(--ink-2);}
+.gh-chart-wrap{overflow-x:auto; padding-bottom:4px;}
+.gh-chart-wrap img{display:block; min-width:640px; width:100%; filter:saturate(1.05);}
+.gh-stats-grid{margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.gh-stats-grid img{width:100%; border-radius:6px; display:block;}
+.gh-link{
+display:inline-flex; align-items:center; gap:7px; margin-top:22px;
+font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim);
+border-bottom:1px solid var(--line); padding-bottom:3px;
+transition:border-color .2s ease, color .2s ease;
+}
+.gh-link:hover{border-color:var(--cobalt-dim); color:var(--paper);}
+.gh-link svg{width:13px; height:13px; flex-shrink:0;}
+@media (max-width:760px){
+.gh-stats-grid{grid-template-columns:1fr;}
+}
+/* ---------- EDUCATION / CERTS ---------- */
+.two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:60px;}
+.edu-item{margin-bottom:32px;}
+.edu-item:last-child{margin-bottom:0;}
+.edu-school{font-family:'Fraunces', serif; font-size:20px; font-weight:500;}
+.edu-deg{color:var(--paper-dim); font-size:15px; margin-top:4px;}
+.edu-when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); margin-top:6px;}
+.edu-score{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim); margin-top:6px;}
+.cert-item{border-top:1px solid var(--line); padding:16px 0;}
+.cert-item:first-child{border-top:none; padding-top:0;}
+.cert-name{font-size:15px; color:var(--paper);}
+.cert-org{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); margin-top:4px;}
+/* ---------- CONTACT / FOOTER ---------- */
+footer{padding:110px 0 60px; scroll-margin-top:100px;}
+.contact-title{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(34px, 6vw, 58px); max-width:700px;}
+.contact-links{margin-top:40px; display:flex; flex-wrap:wrap; gap:16px 40px;}
+.contact-links a{
+font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--paper);
+border-bottom:1px solid var(--line); padding-bottom:4px; transition:border-color .2s ease, color .2s ease;
+}
+.contact-links a:hover{border-color:var(--cobalt-dim); color:var(--cobalt-dim);}
+.foot-note{margin-top:80px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+@media (max-width:760px){
+.wrap{padding:0 22px;}
+nav.links{display:none;}
+.two-col, .skills-grid{grid-template-columns:1fr;}
+section{padding:80px 0;}
+.pipeline{gap:10px;}
+}
 </style>
 </head>
 <body>
-
 <header class="nav">
-  <div class="wrap nav-inner">
-    <div class="nav-mark">Sanskar<span>.</span></div>
-    <nav class="links">
-      <a href="#work">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<div class="wrap nav-inner">
+<div class="nav-mark">Sanskar<span>.</span></div>
+<nav class="links">
+<a href="#work">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Ghaziabad, India — open to internships</div>
-    <h1 class="name">Sanskar Gupta<br><em>builds systems that reason.</em></h1>
-    <p class="role">B.Tech Computer Science student focused on Generative AI — multi-agent orchestration, retrieval pipelines, and Model Context Protocol tools that let language models act, not just answer.</p>
-    <div class="hero-meta">
-      <a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
-      <a href="tel:+919258410578">+91 92584 10578</a>
-      <a href="https://www.linkedin.com/in/sanskar024" target="_blank" rel="noopener">linkedin.com/in/sanskar024</a>
-      <a href="https://github.com/sanskar024" target="_blank" rel="noopener">github.com/sanskar024</a>
-    </div>
-
-    <div class="pipeline" aria-hidden="true">
-      <div class="node">Retrieve</div>
-      <div class="edge"></div>
-      <div class="node">Reason</div>
-      <div class="edge"></div>
-      <div class="node">Route</div>
-      <div class="edge"></div>
-      <div class="node">Act</div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="eyebrow">Ghaziabad, India — open to internships</div>
+<h1 class="name">Sanskar Gupta<br><em>builds systems that reason.</em></h1>
+<p class="role">B.Tech Computer Science student focused on Generative AI — multi-agent orchestration, retrieval pipelines, and Model Context Protocol tools that let language models act, not just answer.</p>
+<div class="hero-meta">
+<a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
+<a href="tel:+919258410578">+91 92584 10578</a>
+<a href="https://www.linkedin.com/in/sanskar024" target="_blank" rel="noopener">linkedin.com/in/sanskar024</a>
+<a href="https://github.com/sanskar024" target="_blank" rel="noopener">github.com/sanskar024</a>
+</div>
+<div class="pipeline" aria-hidden="true">
+<div class="node">Retrieve</div>
+<div class="edge"></div>
+<div class="node">Reason</div>
+<div class="edge"></div>
+<div class="node">Route</div>
+<div class="edge"></div>
+<div class="node">Act</div>
+</div>
+</div>
 </section>
 
-<section id="about">
-  <div class="wrap reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-label">01 — About</div>
-        <h2 class="sec-title">Grounded in the pipeline, not just the model.</h2>
-      </div>
-    </div>
-    <p class="about-text">
-      I work at the layer where large language models stop being chat boxes and start being <strong>systems</strong> — agents that plan, tools they call, and memory they keep between turns. My work spans <strong>RAG pipelines</strong> built on FAISS and Hugging Face embeddings, <strong>multi-agent orchestration</strong> in LangGraph, and exposing those pipelines as <strong>MCP tools</strong> so other agents can use them too. Alongside that, I've shipped production features in Flutter and Firebase, and worked through 500+ DSA problems to keep the fundamentals sharp.
-    </p>
-  </div>
-</section>
 
 <section id="work">
-  <div class="wrap reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-label">02 — Experience</div>
-        <h2 class="sec-title">Where I've worked.</h2>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-role">Development Intern</div>
-        <div class="tl-org">Cortexus.ai LLP · Remote</div>
-        <div class="tl-when">Mar 2026 — May 2026</div>
-        <ul class="tl-body">
-          <li>Developed and optimized 15+ features for production mobile and web apps using Flutter and Firebase, improving app performance and load time by 20%.</li>
-          <li>Collaborated with a cross-functional team of 5 on a 2-week sprint cycle, cutting delivery turnaround by 15%.</li>
-        </ul>
-        <div class="tl-stack">Flutter · Dart · Firebase · Git / GitHub</div>
-      </div>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">01 — Experience</div>
+<h2 class="sec-title">Where I've worked.</h2>
+</div>
+</div>
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-role">Development Intern</div>
+<div class="tl-org">Cortexus.ai LLP · Remote</div>
+<div class="tl-when">Mar 2026 — May 2026</div>
+<ul class="tl-body">
+<li>Developed and optimized 15+ features for production mobile and web apps using Flutter and Firebase, improving app performance and load time by 20%.</li>
+<li>Collaborated with a cross-functional team of 5 on a 2-week sprint cycle, cutting delivery turnaround by 15%.</li>
+</ul>
+<div class="tl-stack">Flutter · Dart · Node.js · MongoDB · Firebase · Git / GitHub</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="github">
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">02 — GitHub Activity</div>
+<h2 class="sec-title">What I've been shipping.</h2>
+</div>
+</div>
+<div class="gh-card">
+<div class="gh-chart-wrap">
+<img src="https://ghchart.rshah.org/3B5BFF/sanskar024" alt="sanskar024's GitHub contribution graph" loading="lazy">
+</div>
+<div class="gh-stats-grid">
+<img src="https://github-readme-stats.vercel.app/api?username=sanskar024&show_icons=true&theme=dark&bg_color=1B1814&title_color=8FA0E8&text_color=B9B3A4&icon_color=3B5BFF&border_color=282420&hide_border=false" alt="sanskar024's GitHub stats" loading="lazy">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sanskar024&layout=compact&theme=dark&bg_color=1B1814&title_color=8FA0E8&text_color=B9B3A4&border_color=282420&hide_border=false" alt="sanskar024's most used languages" loading="lazy">
+</div>
+<a class="gh-link" href="https://github.com/sanskar024" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+github.com/sanskar024
+</a>
+</div>
+</div>
 </section>
 
 <section id="projects">
-  <div class="wrap reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-label">03 — Projects</div>
-        <h2 class="sec-title">Agents, pipelines, and tools.</h2>
-      </div>
-    </div>
-    <div class="projects">
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">03 — Projects</div>
+<h2 class="sec-title">Agents, pipelines, and tools.</h2>
+</div>
+</div>
+<div class="projects">
+<div class="project">
+<div class="p-top">
+<div class="p-title">TalentFlow AI</div>
+<div class="p-when">2026</div>
+</div>
+<div class="p-sub">Autonomous multi-agent talent acquisition system — 6 agents, LangGraph, Gemini API</div>
+<ul class="p-body">
+<li>Architected a 6-agent recruitment pipeline combining semantic resume matching with an auditable, bias-aware decision process.</li>
+<li>Built a FastAPI + PostgreSQL backend orchestrating stateful multi-agent workflows, with automatic stage transitions and human-in-the-loop escalation on fairness flags.</li>
+<li>Exposed the pipeline as MCP tools, letting agentic clients search candidates, check pipeline status, and score resumes through natural language.</li>
+<li>Replaced keyword search with a FAISS vector index for cosine-similarity matching across skills and experience.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
+<span class="tag">Gemini API</span><span class="tag">PostgreSQL</span><span class="tag">FAISS</span>
+<span class="tag">MCP</span><span class="tag">Docker</span>
+</div>
+<div class="p-detail">
+<div class="p-detail-label">Pipeline — orchestrated by a LangGraph state machine</div>
+<div class="flow">Job Posted
+<span class="arr">→</span> <span class="stg">Resume Screening Agent</span> (embed · FAISS index · bias-flag)
+<span class="arr">→</span> <span class="stg">Orchestrator</span> (score check — pass / auto-reject / escalate)
+<span class="arr">→</span> <span class="stg">Interview Scheduling Agent</span>
+<span class="arr">→</span> <span class="stg">Pre-screening Agent</span> (structured agentic chat)
+<span class="arr">→</span> <span class="stg">Assessment Agent</span> (auto-grades against a rubric)
+<span class="arr">→</span> <span class="stg">Decision Support Agent</span> (weighted recommendation + bias-risk check)
+<span class="arr">→</span> <span class="stg">Communication Agent</span> (stage-aware candidate messaging)</div>
+<div class="p-detail-label" style="margin-top:24px;">Agents — one file, one responsibility each</div>
+<table class="agent-table">
+<tr><th>Agent</th><th>Responsibility</th><th>Key tech</th></tr>
+<tr><td>ResumeScreeningAgent</td><td>Parses resumes, embeds &amp; compares to the job description, flags PII so scoring stays bias-blind, indexes into FAISS</td><td>Sentence-Transformers, FAISS</td></tr>
+<tr><td>InterviewSchedulingAgent</td><td>Finds mutual availability, sends invites, handles reschedules</td><td>Calendar service (mockable)</td></tr>
+<tr><td>PrescreeningAgent</td><td>Runs a structured text-based pre-screen and extracts signals</td><td>Gemini API</td></tr>
+<tr><td>AssessmentAgent</td><td>Administers and auto-grades technical assessments against a rubric</td><td>Gemini API</td></tr>
+<tr><td>DecisionSupportAgent</td><td>Aggregates weighted scores into a recommendation, surfaces bias risk</td><td>Gemini API + rules</td></tr>
+<tr><td>CommunicationAgent</td><td>Sends stage-aware, tone-controlled candidate messaging</td><td>Email service (mockable)</td></tr>
+</table>
+<div class="p-detail-label" style="margin-top:24px;">Built bias-aware from the start, not bolted on</div>
+<ol class="bias-list">
+<li>PII, age, gender-coded terms, and graduation years are stripped before a resume ever reaches scoring, so the score reflects substance, not identity.</li>
+<li>The Decision Support agent runs an aggregate parity check across flagged demographic proxies and surfaces a warning for human review if a group is screened out disproportionately — a signal, never an auto-decision.</li>
+<li>Every agent decision is logged to a structured trace, so recommendations stay auditable after the fact.</li>
+</ol>
+<a class="p-link" href="https://github.com/sanskar024/talent-acquisition-agent" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+github.com/sanskar024/talent-acquisition-agent
+</a>
+</div>
+</div>
 
-      <div class="project">
-        <div class="p-top">
-          <div class="p-title">TalentFlow AI</div>
-          <div class="p-when">2026</div>
-        </div>
-        <div class="p-sub">Autonomous multi-agent talent acquisition system — 6 agents, LangGraph, Gemini API</div>
-        <ul class="p-body">
-          <li>Architected a 6-agent recruitment pipeline combining semantic resume matching with an auditable, bias-aware decision process.</li>
-          <li>Built a FastAPI + PostgreSQL backend orchestrating stateful multi-agent workflows, with automatic stage transitions and human-in-the-loop escalation on fairness flags.</li>
-          <li>Exposed the pipeline as MCP tools, letting agentic clients search candidates, check pipeline status, and score resumes through natural language.</li>
-          <li>Replaced keyword search with a FAISS vector index for cosine-similarity matching across skills and experience.</li>
-        </ul>
-        <div class="p-stack">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
-          <span class="tag">Gemini API</span><span class="tag">PostgreSQL</span><span class="tag">FAISS</span>
-          <span class="tag">MCP</span><span class="tag">Docker</span>
-        </div>
+<div class="project">
+<div class="p-top">
+<div class="p-title">Multi-Utility AI Chatbot</div>
+<div class="p-when">Feb — Apr 2026</div>
+</div>
+<div class="p-sub">Agentic assistant with RAG, live web search, and MCP tool integration</div>
+<ul class="p-body">
+<li>Engineered an agentic chatbot supporting document Q&A, live web search, stock price lookup, and calculation — handling 200+ queries at 90% response accuracy.</li>
+<li>Built a vector search pipeline covering chunking, embedding, and top-k retrieval with human-in-the-loop review across 1,000+ documents, cutting response latency to under 2 seconds.</li>
+<li>Implemented persistent multi-thread conversation memory with Dockerized PostgreSQL and LangGraph checkpointing, enabling 50+ resumable, concurrent sessions.</li>
+<li>Integrated MCP tools to extend the agent into a multi-tool assistant, reducing manual tool-switching by 30%.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Gemini API</span>
+<span class="tag">FAISS</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+<span class="tag">Streamlit</span><span class="tag">MCP</span>
+</div>
+<div class="p-detail">
+<div class="p-detail-label">Repo layout — sanskar024/Advanced_chatbot_langgraph</div>
+<div class="repo-structure">Advanced_chatbot_langgraph/
+├── <span class="hi">chatbot_backend.py</span> LangGraph agent logic, tool routing, checkpointing
+├── <span class="hi">frontend_streamlit.py</span> Streamlit chat UI, streaming responses
+├── <span class="hi">chatbot.py</span> entry point
+└── chatbot.db / chat.db SQLite-backed thread &amp; message persistence</div>
+<a class="p-link" href="https://github.com/sanskar024/Advanced_chatbot_langgraph" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+github.com/sanskar024/Advanced_chatbot_langgraph
+</a>
+</div>
+</div>
 
-        <div class="p-detail">
-          <div class="p-detail-label">Pipeline — orchestrated by a LangGraph state machine</div>
-          <div class="flow">Job Posted
-  <span class="arr">→</span> <span class="stg">Resume Screening Agent</span>   (embed · FAISS index · bias-flag)
-  <span class="arr">→</span> <span class="stg">Orchestrator</span>            (score check — pass / auto-reject / escalate)
-  <span class="arr">→</span> <span class="stg">Interview Scheduling Agent</span>
-  <span class="arr">→</span> <span class="stg">Pre-screening Agent</span>     (structured agentic chat)
-  <span class="arr">→</span> <span class="stg">Assessment Agent</span>       (auto-grades against a rubric)
-  <span class="arr">→</span> <span class="stg">Decision Support Agent</span> (weighted recommendation + bias-risk check)
-  <span class="arr">→</span> <span class="stg">Communication Agent</span>    (stage-aware candidate messaging)</div>
+<div class="project">
+<div class="p-top">
+<div class="p-title">Model Regression Detection System</div>
+<div class="p-when">Nov 2025 — Jan 2026</div>
+</div>
+<div class="p-sub">CI/CD-style evaluation pipeline for LLM features</div>
+<ul class="p-body">
+<li>Built a CI/CD-style evaluation pipeline that continuously tests an LLM-powered email classification feature against a golden dataset and blocks deployment of quality regressions before they reach users.</li>
+<li>Curated a 30-case hand-labeled golden dataset spanning 4 categories and deliberate edge cases (ambiguous intent, typos, mixed language, sarcasm), and built a multi-dimensional scorer combining exact-match accuracy with LLM-as-judge summary relevance.</li>
+<li>Designed a diff engine comparing every new run against the last baseline, auto-flagging per-case regressions and improvements with configurable warning (3%) and critical (8%) thresholds.</li>
+<li>Automated the pipeline into a GitHub Actions workflow that runs on every prompt-file PR, posts pass/fail status as a PR comment, generates an HTML diff report, and blocks merges on critical regressions; added rolling 7-run drift detection, Slack alerts, and Docker packaging.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Python</span><span class="tag">Pydantic</span><span class="tag">GitHub Actions</span>
+<span class="tag">Docker</span><span class="tag">Slack Webhooks</span>
+</div>
+<a class="p-link" href="https://github.com/sanskar024/-model-regression-detector" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+github.com/sanskar024/-model-regression-detector
+</a>
+</div>
 
-          <div class="p-detail-label" style="margin-top:24px;">Agents — one file, one responsibility each</div>
-          <table class="agent-table">
-            <tr><th>Agent</th><th>Responsibility</th><th>Key tech</th></tr>
-            <tr><td>ResumeScreeningAgent</td><td>Parses resumes, embeds &amp; compares to the job description, flags PII so scoring stays bias-blind, indexes into FAISS</td><td>Sentence-Transformers, FAISS</td></tr>
-            <tr><td>InterviewSchedulingAgent</td><td>Finds mutual availability, sends invites, handles reschedules</td><td>Calendar service (mockable)</td></tr>
-            <tr><td>PrescreeningAgent</td><td>Runs a structured text-based pre-screen and extracts signals</td><td>Gemini API</td></tr>
-            <tr><td>AssessmentAgent</td><td>Administers and auto-grades technical assessments against a rubric</td><td>Gemini API</td></tr>
-            <tr><td>DecisionSupportAgent</td><td>Aggregates weighted scores into a recommendation, surfaces bias risk</td><td>Gemini API + rules</td></tr>
-            <tr><td>CommunicationAgent</td><td>Sends stage-aware, tone-controlled candidate messaging</td><td>Email service (mockable)</td></tr>
-          </table>
-
-          <div class="p-detail-label" style="margin-top:24px;">Built bias-aware from the start, not bolted on</div>
-          <ol class="bias-list">
-            <li>PII, age, gender-coded terms, and graduation years are stripped before a resume ever reaches scoring, so the score reflects substance, not identity.</li>
-            <li>The Decision Support agent runs an aggregate parity check across flagged demographic proxies and surfaces a warning for human review if a group is screened out disproportionately — a signal, never an auto-decision.</li>
-            <li>Every agent decision is logged to a structured trace, so recommendations stay auditable after the fact.</li>
-          </ol>
-
-          <a class="p-link" href="https://github.com/sanskar024/talent-acquisition-agent" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            github.com/sanskar024/talent-acquisition-agent
-          </a>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="p-top">
-          <div class="p-title">Multi-Utility AI Chatbot</div>
-          <div class="p-when">Feb — Apr 2026</div>
-        </div>
-        <div class="p-sub">Agentic assistant with RAG, live web search, and MCP tool integration</div>
-        <ul class="p-body">
-          <li>Engineered an agentic chatbot supporting document Q&A, live web search, stock price lookup, and calculation — handling 200+ queries at 90% response accuracy.</li>
-          <li>Built a vector search pipeline covering chunking, embedding, and top-k retrieval across 1,000+ documents, cutting response latency to under 2 seconds.</li>
-          <li>Implemented persistent multi-thread conversation memory with Dockerized PostgreSQL and LangGraph checkpointing, enabling 50+ resumable, concurrent sessions.</li>
-          <li>Integrated MCP tools to extend the agent into a multi-tool assistant, reducing manual tool-switching by 30%.</li>
-        </ul>
-        <div class="p-stack">
-          <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Gemini API</span>
-          <span class="tag">FAISS</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-          <span class="tag">Streamlit</span><span class="tag">MCP</span>
-        </div>
-
-        <div class="p-detail">
-          <div class="p-detail-label">Repo layout — sanskar024/Advanced_chatbot_langgraph</div>
-          <div class="repo-structure">Advanced_chatbot_langgraph/
-├── <span class="hi">chatbot_backend.py</span>       LangGraph agent logic, tool routing, checkpointing
-├── <span class="hi">frontend_streamlit.py</span>    Streamlit chat UI, streaming responses
-├── <span class="hi">chatbot.py</span>               entry point
-└── chatbot.db / chat.db      SQLite-backed thread &amp; message persistence</div>
-          <a class="p-link" href="https://github.com/sanskar024/Advanced_chatbot_langgraph" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            github.com/sanskar024/Advanced_chatbot_langgraph
-          </a>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="p-top">
-          <div class="p-title">YoutubeRAG</div>
-          <div class="p-when">Nov 2025 — Jan 2026</div>
-        </div>
-        <div class="p-sub">LLM-powered transcript analysis system</div>
-        <ul class="p-body">
-          <li>Designed an end-to-end RAG pipeline extracting YouTube transcripts and answering natural-language questions via FAISS-based semantic retrieval — processed 100+ videos at 85% answer relevance.</li>
-          <li>Built a chatbot interface surfacing context-aware answers grounded in transcript content, reducing average query response time to under 3 seconds.</li>
-        </ul>
-        <div class="p-stack">
-          <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Gemini API</span>
-          <span class="tag">FAISS</span><span class="tag">Hugging Face</span><span class="tag">YouTube Transcript API</span>
-        </div>
-
-        <div class="p-detail">
-          <div class="p-detail-label">Repo layout — sanskar024/GenAi_youtube-chatbot</div>
-          <div class="repo-structure">GenAi_youtube-chatbot/
-├── <span class="hi">yotube_chatbot/</span>          transcript extraction · chunking · FAISS retrieval · Q&amp;A chain
-└── currency_conversion       companion tool-use module (agentic function-calling demo)</div>
-          <a class="p-link" href="https://github.com/sanskar024/GenAi_youtube-chatbot" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            github.com/sanskar024/GenAi_youtube-chatbot
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<div class="project">
+<div class="p-top">
+<div class="p-title">YoutubeRAG</div>
+<div class="p-when">Nov 2025 — Jan 2026</div>
+</div>
+<div class="p-sub">LLM-powered transcript analysis system</div>
+<ul class="p-body">
+<li>Designed an end-to-end RAG pipeline extracting YouTube transcripts and answering natural-language questions via FAISS-based semantic retrieval — processed 100+ videos at 85% answer relevance.</li>
+<li>Built a chatbot interface surfacing context-aware answers grounded in transcript content, reducing average query response time to under 3 seconds.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Gemini API</span>
+<span class="tag">FAISS</span><span class="tag">Hugging Face</span><span class="tag">YouTube Transcript API</span>
+</div>
+<div class="p-detail">
+<div class="p-detail-label">Repo layout — sanskar024/GenAi_youtube-chatbot</div>
+<div class="repo-structure">GenAi_youtube-chatbot/
+├── <span class="hi">yotube_chatbot/</span> transcript extraction · chunking · FAISS retrieval · Q&amp;A chain
+└── currency_conversion companion tool-use module (agentic function-calling demo)</div>
+<a class="p-link" href="https://github.com/sanskar024/GenAi_youtube-chatbot" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+github.com/sanskar024/GenAi_youtube-chatbot
+</a>
+</div>
+</div>
+</div>
+</div>
 </section>
 
 <section id="skills">
-  <div class="wrap reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-label">04 — Skills</div>
-        <h2 class="sec-title">The toolkit.</h2>
-      </div>
-    </div>
-    <div class="skills-grid">
-      <div>
-        <div class="skill-group-title">Languages</div>
-        <div class="skill-list">Python, C++, Dart, Java, Go, Node.js, JavaScript</div>
-      </div>
-      <div>
-        <div class="skill-group-title">AI / Generative AI</div>
-        <div class="skill-list">LLMs, RAG, Prompt Engineering, LangChain, LangGraph, Hugging Face Transformers, FAISS, Vector Embeddings, MCP, NLP, Agentic AI</div>
-      </div>
-      <div>
-        <div class="skill-group-title">Backend & Data</div>
-        <div class="skill-list">PostgreSQL, Firebase, SQLite, SQL, REST APIs, Docker, Neo4j</div>
-      </div>
-      <div>
-        <div class="skill-group-title">Frameworks & Tools</div>
-        <div class="skill-list">Flutter, Streamlit, Git/GitHub, VS Code, Android Studio</div>
-      </div>
-      <div>
-        <div class="skill-group-title">Core CS</div>
-        <div class="skill-list">Data Structures & Algorithms (500+ LeetCode), DBMS, Operating Systems, OOP</div>
-      </div>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">04 — Skills</div>
+<h2 class="sec-title">The toolkit.</h2>
+</div>
+</div>
+<div class="skills-grid">
+<div>
+<div class="skill-group-title">Languages</div>
+<div class="skill-list">Python, C++, Dart, Java, Go, Node.js, JavaScript</div>
+</div>
+<div>
+<div class="skill-group-title">AI / Generative AI</div>
+<div class="skill-list">LLMs, RAG, Prompt Engineering, LangChain, LangGraph, Hugging Face Transformers, FAISS, Vector Embeddings, MCP, NLP, Agentic AI</div>
+</div>
+<div>
+<div class="skill-group-title">Databases & Cloud</div>
+<div class="skill-list">PostgreSQL, Firebase, SQLite, SQL, REST APIs, Docker, Kubernetes, AWS</div>
+</div>
+<div>
+<div class="skill-group-title">Frameworks & Tools</div>
+<div class="skill-list">Flutter, Streamlit, Git/GitHub, VS Code, Android Studio</div>
+</div>
+<div>
+<div class="skill-group-title">Core CS</div>
+<div class="skill-list">Data Structures & Algorithms (500+ LeetCode), DBMS, Operating Systems, OOP</div>
+</div>
+</div>
+</div>
 </section>
 
+
 <section id="education">
-  <div class="wrap reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-label">05 — Education & Certifications</div>
-        <h2 class="sec-title">The record.</h2>
-      </div>
-    </div>
-    <div class="two-col">
-      <div>
-        <div class="edu-item">
-          <div class="edu-school">KIET Group of Institutions</div>
-          <div class="edu-deg">B.Tech, Computer Science</div>
-          <div class="edu-when">2023 — 2027 (Expected) · Ghaziabad, India</div>
-          <div class="edu-score">CGPA 7.2 / 10.0</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-school">DAV Public School</div>
-          <div class="edu-deg">Senior Secondary Education</div>
-          <div class="edu-when">2020 — 2022 · Meerut, India</div>
-          <div class="edu-score">Class XII: 92.4% · Class X: 92.4%</div>
-        </div>
-      </div>
-      <div>
-        <div class="cert-item">
-          <div class="cert-name">Artificial Intelligence</div>
-          <div class="cert-org">Infosys Springboard — Oct 2024</div>
-        </div>
-        <div class="cert-item">
-          <div class="cert-name">Database Programming with SQL</div>
-          <div class="cert-org">Oracle Academy — Dec 2025</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">05 — Education & Certifications</div>
+<h2 class="sec-title">The record.</h2>
+</div>
+</div>
+<div class="two-col">
+<div>
+<div class="edu-item">
+<div class="edu-school">KIET Group of Institutions</div>
+<div class="edu-deg">B.Tech, Computer Science</div>
+<div class="edu-when">2023 — 2027 (Expected) · Ghaziabad, India</div>
+<div class="edu-score">CGPA 7.2 / 10.0</div>
+</div>
+<div class="edu-item">
+<div class="edu-school">DAV Public School</div>
+<div class="edu-deg">Senior Secondary Education</div>
+<div class="edu-when">2020 — 2022 · Meerut, India</div>
+<div class="edu-score">Class XII: 92.4% · Class X: 92.4%</div>
+</div>
+</div>
+<div>
+<div class="cert-item">
+<div class="cert-name">Artificial Intelligence</div>
+<div class="cert-org">Infosys Springboard — Oct 2024</div>
+</div>
+<div class="cert-item">
+<div class="cert-name">Database Programming with SQL</div>
+<div class="cert-org">Oracle Academy — Dec 2025</div>
+</div>
+<div class="cert-item">
+<div class="cert-name">AWS Certified Cloud Practitioner</div>
+<div class="cert-org">Amazon Web Services — 2026</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 
 <footer id="contact">
-  <div class="wrap reveal">
-    <div class="sec-label">06 — Contact</div>
-    <h2 class="contact-title">Building an agent system, or just want to talk RAG architecture? Let's talk.</h2>
-    <div class="contact-links">
-      <a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
-      <a href="tel:+919258410578">+91 92584 10578</a>
-      <a href="https://www.linkedin.com/in/sanskar024" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/sanskar024" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="foot-note">
-      <span>Sanskar Gupta — Ghaziabad, India</span>
-      <span>Built with HTML, CSS & vanilla JS</span>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="sec-label">06 — Contact</div>
+<h2 class="contact-title">Building an agent system, or just want to talk RAG architecture? Let's talk.</h2>
+<div class="contact-links">
+<a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
+<a href="tel:+919258410578">+91 92584 10578</a>
+<a href="https://www.linkedin.com/in/sanskar024" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/sanskar024" target="_blank" rel="noopener">GitHub</a>
+</div>
+<div class="foot-note">
+<span>Sanskar Gupta — Ghaziabad, India</span>
+<span>Built with HTML, CSS & vanilla JS</span>
+</div>
+</div>
 </footer>
 
 <script>
-  // Scroll reveal — single deliberate effect, respects reduced motion
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reveals = document.querySelectorAll('.reveal');
-  if(prefersReduced){
-    reveals.forEach(el => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => io.observe(el));
-  }
+// Scroll reveal — single deliberate effect, respects reduced motion
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveals = document.querySelectorAll('.reveal');
+if(prefersReduced){
+reveals.forEach(el => el.classList.add('in'));
+} else {
+const io = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add('in');
+io.unobserve(entry.target);
+}
+});
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+}
 </script>
-
 </body>
 </html>
