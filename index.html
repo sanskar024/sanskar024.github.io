@@ -366,15 +366,14 @@ github.com/sanskar024
 
 <div class="project">
 <div class="p-top">
-<div class="p-title">TalentFlow AI</div>
-<div class="p-when">2026</div>
+<div class="p-title">TalentOrch AI — Agentic Recruitment Platform</div>
+<div class="p-when">May — Jul 2026</div>
 </div>
-<div class="p-sub">Autonomous multi-agent talent acquisition system — 6 agents, LangGraph, Gemini API</div>
+<div class="p-sub">Multi-agent platform automating the hiring lifecycle — 6 agents, LangGraph, Gemini API</div>
 <ul class="p-body">
-<li>Architected a 6-agent recruitment pipeline combining semantic resume matching with an auditable, bias-aware decision process.</li>
-<li>Built a FastAPI + PostgreSQL backend orchestrating stateful multi-agent workflows, with automatic stage transitions and human-in-the-loop escalation on fairness flags.</li>
-<li>Exposed the pipeline as MCP tools, letting agentic clients search candidates, check pipeline status, and score resumes through natural language.</li>
-<li>Replaced keyword search with a FAISS vector index for cosine-similarity matching across skills and experience.</li>
+<li>Built a multi-agent recruitment platform that automates the hiring lifecycle — from resume screening and candidate evaluation to interview scheduling and hiring decisions — using a coordinated 6-agent LLM architecture.</li>
+<li>Engineered the backend with LangGraph, FastAPI, Gemini API, FAISS, PostgreSQL, and MCP, implementing stateful agent orchestration, intelligent task routing, 5+ automated recruitment workflows, and human-in-the-loop escalation for critical decisions.</li>
+<li>Replaced keyword search with a FAISS vector index for cosine-similarity matching across skills and experience, feeding an auditable, bias-aware decision process.</li>
 </ul>
 <div class="p-stack">
 <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
@@ -416,28 +415,27 @@ github.com/sanskar024/talent-acquisition-agent
 
 <div class="project">
 <div class="p-top">
-<div class="p-title">Multi-Utility AI Chatbot</div>
+<div class="p-title">Advanced AI Chatbot with DeepEval & MCP</div>
 <div class="p-when">Feb — Apr 2026</div>
 </div>
-<div class="p-sub">Agentic assistant with RAG, live web search, and MCP tool integration</div>
+<div class="p-sub">Agentic RAG chatbot with hybrid retrieval, DeepEval-driven evaluation, and full observability</div>
 <ul class="p-body">
-<li>Engineered an agentic chatbot supporting document Q&A, live web search, stock price lookup, and calculation — handling 200+ queries at 90% response accuracy.</li>
-<li>Built a vector search pipeline covering chunking, embedding, and top-k retrieval with human-in-the-loop review across 1,000+ documents, cutting response latency to under 2 seconds.</li>
-<li>Implemented persistent multi-thread conversation memory with Dockerized PostgreSQL and LangGraph checkpointing, enabling 50+ resumable, concurrent sessions.</li>
-<li>Integrated MCP tools to extend the agent into a multi-tool assistant, reducing manual tool-switching by 30%.</li>
+<li>Engineered an agentic RAG chatbot with LangGraph, FAISS, LLMs, and MCP, supporting multi-document Q&A with source citations, live web search, stock-price retrieval, calculations, and autonomous tool orchestration with dynamic model routing for complex queries and LangSmith tracing for full observability.</li>
+<li>Built a hybrid BM25 + FAISS retrieval pipeline with cross-encoder reranking and a self-correction loop for answer groundedness, using DeepEval to boost recall from 60% to 95% and precision from 50% to 85%.</li>
+<li>Added human-in-the-loop stock validation, Redis-backed caching and rate limiting, and PostgreSQL-backed conversation memory for 50+ concurrent sessions.</li>
 </ul>
 <div class="p-stack">
-<span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Gemini API</span>
-<span class="tag">FAISS</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-<span class="tag">Streamlit</span><span class="tag">MCP</span>
+<span class="tag">Python</span><span class="tag">DeepEval</span><span class="tag">BM25 + FAISS</span>
+<span class="tag">LangChain</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+<span class="tag">Redis</span><span class="tag">MCP</span><span class="tag">LangSmith</span>
 </div>
 <div class="p-detail">
 <div class="p-detail-label">Repo layout — sanskar024/Advanced_chatbot_langgraph</div>
 <div class="repo-structure">Advanced_chatbot_langgraph/
-├── <span class="hi">chatbot_backend.py</span> LangGraph agent logic, tool routing, checkpointing
+├── <span class="hi">chatbot_backend.py</span> LangGraph agent logic, hybrid BM25+FAISS retrieval, tool routing, checkpointing
 ├── <span class="hi">frontend_streamlit.py</span> Streamlit chat UI, streaming responses
 ├── <span class="hi">chatbot.py</span> entry point
-└── chatbot.db / chat.db SQLite-backed thread &amp; message persistence</div>
+└── chatbot.db / chat.db PostgreSQL/SQLite-backed thread &amp; message persistence</div>
 <a class="p-link" href="https://github.com/sanskar024/Advanced_chatbot_langgraph" target="_blank" rel="noopener">
 <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
 github.com/sanskar024/Advanced_chatbot_langgraph
