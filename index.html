@@ -279,10 +279,11 @@ section{padding:80px 0;}
 <div class="tl-org">Cortexus.ai LLP · Remote</div>
 <div class="tl-when">Mar 2026 — May 2026</div>
 <ul class="tl-body">
-<li>Developed and optimized 15+ features for production mobile and web apps using Flutter and Firebase, improving app performance and load time by 20%.</li>
-<li>Collaborated with a cross-functional team of 5 on a 2-week sprint cycle, cutting delivery turnaround by 15%.</li>
+<li>Developed and optimized product search and discovery features in Flutter, integrating Firebase and backend APIs to support 500+ products and improve search response time by 20%.</li>
+<li>Built and enhanced an admin dashboard for product management, enabling administrators to add, update, and manage product details efficiently through a centralized interface.</li>
+<li>Implemented the payment and checkout flow, handling order management and transaction states, supporting 100+ test transactions and improving checkout reliability across the application.</li>
 </ul>
-<div class="tl-stack">Flutter · Dart · Node.js · MongoDB · Firebase · Git / GitHub</div>
+<div class="tl-stack">Flutter · Node.js · MongoDB · Firebase · Git / GitHub</div>
 </div>
 </div>
 </div>
@@ -321,6 +322,48 @@ github.com/sanskar024
 </div>
 </div>
 <div class="projects">
+
+<div class="project">
+<div class="p-top">
+<div class="p-title">FinPilot — Autonomous AI CFO</div>
+<div class="p-when">Jul — Sep 2026</div>
+</div>
+<div class="p-sub">Autonomous financial copilot with guardrail-first orchestration — 5 agents, LangGraph, JWT auth</div>
+<ul class="p-body">
+<li>Created an autonomous financial copilot powered by 5 specialized LangGraph agents across a Node.js/Express + FastAPI + PostgreSQL stack for cash flow, runway, and forecast analysis grounded in live transaction data — not a hardcoded balance.</li>
+<li>Designed a guardrail-first orchestration layer with JWT-based auth, prompt-injection input sanitization, and Pydantic output-schema validation, all wired in before any agent or LLM call — a blocked question never touches the database.</li>
+<li>Enabled a conversational CFO Chat agent to replace static dashboards with explainable, real-time insights, showing its reasoning instead of hiding it behind a single generated answer.</li>
+<li>Backtested the forecasting model against real held-out data and validated anomaly detection with explainable z-score statistics rather than a black-box model, with an 18-question golden eval set and 31 passing unit/integration tests.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
+<span class="tag">Node.js / Express</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span>
+<span class="tag">Streamlit</span><span class="tag">Docker</span>
+</div>
+<div class="p-detail">
+<div class="p-detail-label">Architecture — one clear entry point, reads and writes split by service</div>
+<div class="flow"><span class="stg">Streamlit</span> (chat + dashboard)
+<span class="arr">→</span> <span class="stg">Node.js / Express</span> (API layer + proxy · owns writes)
+<span class="arr">→</span> <span class="stg">FastAPI + LangGraph</span> (5 agents · owns reads-for-reasoning)
+<span class="arr">→</span> <span class="stg">PostgreSQL</span></div>
+<div class="p-detail-label" style="margin-top:24px;">Agents — one file, one responsibility each</div>
+<table class="agent-table">
+<tr><th>Agent</th><th>Responsibility</th><th>Key tech</th></tr>
+<tr><td>Cashflow Agent</td><td>Computes inflows, outflows, burn rate, and spend by category from real transaction history</td><td>Pandas, SQL aggregation</td></tr>
+<tr><td>Runway Agent</td><td>Projects months of cash remaining, grounded in actual transaction data</td><td>PostgreSQL, SQLAlchemy</td></tr>
+<tr><td>Forecast Agent</td><td>Produces a transparent linear-trend forecast, backtested against held-out data with reported mean absolute error</td><td>NumPy statistics</td></tr>
+<tr><td>Risk Agent</td><td>Flags unusual spending and missing/delayed revenue using explainable z-score statistics</td><td>Statistical anomaly detection</td></tr>
+<tr><td>CFO Chat Agent</td><td>Orchestrates guardrail check → route → call agents → synthesize → validate, answering natural-language questions grounded in the other agents' findings</td><td>LangGraph state graph, Anthropic / Gemini (pluggable)</td></tr>
+</table>
+<div class="p-detail-label" style="margin-top:24px;">Guardrail-first, not bolted on</div>
+<ol class="bias-list">
+<li>Guardrails — scope checking, prompt-injection input sanitization, and Pydantic output-schema validation — run before any agent or LLM call, so a blocked question never touches the database.</li>
+<li>Multi-tenant isolation is enforced at three layers: every route derives organization_id from the verified JWT rather than client input, every query filters on org_id server-side, and calls to the agent service are rebuilt from the verified token, never from the client's raw request.</li>
+<li>Every number is computed live from transaction history — no hardcoded financial data — and forecasts are checked against real held-out data rather than assumed accurate.</li>
+</ol>
+</div>
+</div>
+
 <div class="project">
 <div class="p-top">
 <div class="p-title">TalentFlow AI</div>
@@ -464,23 +507,23 @@ github.com/sanskar024/GenAi_youtube-chatbot
 <div class="skills-grid">
 <div>
 <div class="skill-group-title">Languages</div>
-<div class="skill-list">Python, C++, Dart, Java, Go, Node.js, JavaScript</div>
+<div class="skill-list">Python, C++, Java, Node.js, JavaScript</div>
 </div>
 <div>
 <div class="skill-group-title">AI / Generative AI</div>
-<div class="skill-list">LLMs, RAG, Prompt Engineering, LangChain, LangGraph, Hugging Face Transformers, FAISS, Vector Embeddings, MCP, NLP, Agentic AI</div>
+<div class="skill-list">LLMs, RAG, Agentic AI, LangChain, LangGraph, PyTorch, NumPy, Pandas, MCP, NLP</div>
 </div>
 <div>
 <div class="skill-group-title">Databases & Cloud</div>
-<div class="skill-list">PostgreSQL, Firebase, SQLite, SQL, REST APIs, Docker, Kubernetes, AWS</div>
+<div class="skill-list">PostgreSQL, MongoDB, SQL, REST APIs, FastAPI, Docker, Redis, Kubernetes, AWS</div>
 </div>
 <div>
-<div class="skill-group-title">Frameworks & Tools</div>
-<div class="skill-list">Flutter, Streamlit, Git/GitHub, VS Code, Android Studio</div>
+<div class="skill-group-title">MLOps & Developer Tools</div>
+<div class="skill-list">LLMOps, Git/GitHub, GitHub Actions, CI/CD, Flutter, VS Code</div>
 </div>
 <div>
 <div class="skill-group-title">Core CS</div>
-<div class="skill-list">Data Structures & Algorithms (500+ LeetCode), DBMS, Operating Systems, OOP</div>
+<div class="skill-list">Data Structures & Algorithms (550+ LeetCode), DBMS, Operating Systems, OOP</div>
 </div>
 </div>
 </div>
@@ -499,21 +542,21 @@ github.com/sanskar024/GenAi_youtube-chatbot
 <div>
 <div class="edu-item">
 <div class="edu-school">KIET Group of Institutions</div>
-<div class="edu-deg">B.Tech, Computer Science</div>
-<div class="edu-when">2023 — 2027 (Expected) · Ghaziabad, India</div>
+<div class="edu-deg">B.Tech, Computer Science and Engineering</div>
+<div class="edu-when">Sep 2023 — Jun 2027 (Expected) · Ghaziabad, India</div>
 <div class="edu-score">CGPA 7.2 / 10.0</div>
 </div>
 <div class="edu-item">
 <div class="edu-school">DAV Public School</div>
 <div class="edu-deg">Senior Secondary Education</div>
-<div class="edu-when">2020 — 2022 · Meerut, India</div>
-<div class="edu-score">Class XII: 92.4% · Class X: 92.4%</div>
+<div class="edu-when">2022 · Meerut, India</div>
+<div class="edu-score">Class XII: 92% · Class X: 92.4%</div>
 </div>
 </div>
 <div>
 <div class="cert-item">
 <div class="cert-name">Artificial Intelligence</div>
-<div class="cert-org">Infosys Springboard — Oct 2024</div>
+<div class="cert-org">Infosys Springboard — Sep 2025</div>
 </div>
 <div class="cert-item">
 <div class="cert-name">Database Programming with SQL</div>
@@ -521,7 +564,7 @@ github.com/sanskar024/GenAi_youtube-chatbot
 </div>
 <div class="cert-item">
 <div class="cert-name">AWS Certified Cloud Practitioner</div>
-<div class="cert-org">Amazon Web Services — 2026</div>
+<div class="cert-org">Amazon Web Services — Feb 2026</div>
 </div>
 </div>
 </div>
