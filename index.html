@@ -176,6 +176,21 @@ padding:18px 20px; line-height:1.85; overflow-x:auto; white-space:pre; margin-to
 .bias-list li{list-style:none; counter-increment:bias; position:relative; padding-left:26px; margin-bottom:10px; color:var(--paper-dim); font-size:14.5px;}
 .bias-list{counter-reset:bias;}
 .bias-list li::before{content:counter(bias); position:absolute; left:0; top:0; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--cobalt-dim);}
+/* ---------- OPEN SOURCE ---------- */
+.oss-summary{color:var(--paper); font-size:15px; margin-bottom:24px;}
+.oss-summary span{display:block; margin-top:6px; color:var(--paper-dim); font-family:'IBM Plex Mono',monospace; font-size:11px;}
+.oss-list{border:1px solid var(--line);}
+.oss-row{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 24px; border-bottom:1px solid var(--line);}
+.oss-row:last-child{border-bottom:0;}
+.oss-info{min-width:0;}
+.oss-info h3{font-family:'Fraunces',serif; font-size:19px; font-weight:500; margin-bottom:5px;}
+.oss-info p{color:var(--paper-dim); font-size:14px; max-width:640px;}
+.oss-meta{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.oss-status{font-family:'IBM Plex Mono',monospace; font-size:11px; border:1px solid var(--line); padding:4px 10px; border-radius:16px;}
+.oss-status.merged{color:var(--sage);}
+.oss-status.open{color:var(--cobalt-dim);}
+.oss-meta .p-link{margin-top:0; white-space:nowrap;}
+@media (max-width:600px){.oss-row{align-items:flex-start; flex-direction:column; gap:12px; padding:20px;}}
 /* ---------- SKILLS ---------- */
 .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:36px 48px;}
 .skill-group-title{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
@@ -235,6 +250,7 @@ section{padding:80px 0;}
 <nav class="links">
 <a href="#work">Experience</a>
 <a href="#projects">Projects</a>
+<a href="#open-source">Open Source</a>
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -325,6 +341,26 @@ github.com/sanskar024
 
 <div class="project">
 <div class="p-top">
+<div class="p-title">Aegis — AI Agent Security Gateway</div>
+<div class="p-when">Dec 2026 — Present</div>
+</div>
+<div class="p-sub">Current project · Policy-enforced tool execution and human approval for AI agents</div>
+<ul class="p-body">
+<li>Building a Go gateway for agent tool invocations with default-deny authorization, tenant-scoped identity and delegation, and embedded Open Policy Agent (OPA) policies.</li>
+<li>Designed a human approval workflow with a React reviewer console, revocable delegations, idempotent execution, and a transactional outbox to prevent duplicate financial settlements.</li>
+<li>Added a tamper-evident audit chain with signed checkpoints and a local LangGraph integration to demonstrate a read, cross-tenant denial, approval, and retry against a synthetic ledger.</li>
+<li>Developing and testing a local prototype using Docker and PostgreSQL; production identity and Kubernetes network enforcement remain unverified.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Go</span><span class="tag">Python</span><span class="tag">LangGraph</span>
+<span class="tag">MCP</span><span class="tag">OPA</span><span class="tag">PostgreSQL</span>
+<span class="tag">React</span><span class="tag">gRPC</span><span class="tag">Docker</span>
+</div>
+<a class="p-link" href="https://github.com/sanskar024/aegis" target="_blank" rel="noopener">View Aegis on GitHub</a>
+</div>
+
+<div class="project">
+<div class="p-top">
 <div class="p-title">FinPilot — Autonomous AI CFO</div>
 <div class="p-when">Jul — Sep 2026</div>
 </div>
@@ -333,13 +369,14 @@ github.com/sanskar024
 <li>Created an autonomous financial copilot powered by 5 specialized LangGraph agents across a Node.js/Express + FastAPI + PostgreSQL stack for cash flow, runway, and forecast analysis grounded in live transaction data — not a hardcoded balance.</li>
 <li>Designed a guardrail-first orchestration layer with JWT-based auth, prompt-injection input sanitization, and Pydantic output-schema validation, all wired in before any agent or LLM call — a blocked question never touches the database.</li>
 <li>Enabled a conversational CFO Chat agent to replace static dashboards with explainable, real-time insights, showing its reasoning instead of hiding it behind a single generated answer.</li>
-<li>Backtested the forecasting model against real held-out data and validated anomaly detection with explainable z-score statistics rather than a black-box model, with an 18-question golden eval set and 31 passing unit/integration tests.</li>
+<li>Backtested the forecasting model against held-out periods from synthetic transaction data and validated anomaly detection with explainable z-score statistics rather than a black-box model, with an 18-question golden eval set and 31 passing unit/integration tests.</li>
 </ul>
 <div class="p-stack">
 <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
 <span class="tag">Node.js / Express</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span>
 <span class="tag">Streamlit</span><span class="tag">Docker</span>
 </div>
+<a class="p-link" href="https://github.com/sanskar024/FinPilot" target="_blank" rel="noopener">View FinPilot on GitHub</a>
 <div class="p-detail">
 <div class="p-detail-label">Architecture — one clear entry point, reads and writes split by service</div>
 <div class="flow"><span class="stg">Streamlit</span> (chat + dashboard)
@@ -359,7 +396,7 @@ github.com/sanskar024
 <ol class="bias-list">
 <li>Guardrails — scope checking, prompt-injection input sanitization, and Pydantic output-schema validation — run before any agent or LLM call, so a blocked question never touches the database.</li>
 <li>Multi-tenant isolation is enforced at three layers: every route derives organization_id from the verified JWT rather than client input, every query filters on org_id server-side, and calls to the agent service are rebuilt from the verified token, never from the client's raw request.</li>
-<li>Every number is computed live from transaction history — no hardcoded financial data — and forecasts are checked against real held-out data rather than assumed accurate.</li>
+<li>Every number is computed live from transaction history — no hardcoded financial data — and forecasts are checked against held-out periods from synthetic transaction data rather than assumed accurate.</li>
 </ol>
 </div>
 </div>
@@ -406,9 +443,9 @@ github.com/sanskar024
 <li>The Decision Support agent runs an aggregate parity check across flagged demographic proxies and surfaces a warning for human review if a group is screened out disproportionately — a signal, never an auto-decision.</li>
 <li>Every agent decision is logged to a structured trace, so recommendations stay auditable after the fact.</li>
 </ol>
-<a class="p-link" href="https://github.com/sanskar024/talent-acquisition-agent" target="_blank" rel="noopener">
+<a class="p-link" href="https://github.com/sanskar024/TalentOrch_Agent" target="_blank" rel="noopener">
 <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-github.com/sanskar024/talent-acquisition-agent
+github.com/sanskar024/TalentOrch_Agent
 </a>
 </div>
 </div>
@@ -421,7 +458,7 @@ github.com/sanskar024/talent-acquisition-agent
 <div class="p-sub">Agentic RAG chatbot with hybrid retrieval, DeepEval-driven evaluation, and full observability</div>
 <ul class="p-body">
 <li>Engineered an agentic RAG chatbot with LangGraph, FAISS, LLMs, and MCP, supporting multi-document Q&A with source citations, live web search, stock-price retrieval, calculations, and autonomous tool orchestration with dynamic model routing for complex queries and LangSmith tracing for full observability.</li>
-<li>Built a hybrid BM25 + FAISS retrieval pipeline with cross-encoder reranking and a self-correction loop for answer groundedness, using DeepEval to boost recall from 60% to 95% and precision from 50% to 85%.</li>
+<li>Built a hybrid BM25 + FAISS retrieval pipeline with cross-encoder reranking and a self-correction loop for answer groundedness. The DeepEval script provides a template for document-specific evaluation.</li>
 <li>Added human-in-the-loop stock validation, Redis-backed caching and rate limiting, and PostgreSQL-backed conversation memory for 50+ concurrent sessions.</li>
 </ul>
 <div class="p-stack">
@@ -451,7 +488,7 @@ github.com/sanskar024/Advanced_chatbot_langgraph
 <div class="p-sub">CI/CD-style evaluation pipeline for LLM features</div>
 <ul class="p-body">
 <li>Built a CI/CD-style evaluation pipeline that continuously tests an LLM-powered email classification feature against a golden dataset and blocks deployment of quality regressions before they reach users.</li>
-<li>Curated a 30-case hand-labeled golden dataset spanning 4 categories and deliberate edge cases (ambiguous intent, typos, mixed language, sarcasm), and built a multi-dimensional scorer combining exact-match accuracy with LLM-as-judge summary relevance.</li>
+<li>Curated a 20-case hand-labeled golden dataset spanning 4 categories and deliberate edge cases (ambiguous intent, typos, mixed language, sarcasm), and built a multi-dimensional scorer combining exact-match accuracy with LLM-as-judge summary relevance.</li>
 <li>Designed a diff engine comparing every new run against the last baseline, auto-flagging per-case regressions and improvements with configurable warning (3%) and critical (8%) thresholds.</li>
 <li>Automated the pipeline into a GitHub Actions workflow that runs on every prompt-file PR, posts pass/fail status as a PR comment, generates an HTML diff report, and blocks merges on critical regressions; added rolling 7-run drift detection, Slack alerts, and Docker packaging.</li>
 </ul>
@@ -459,9 +496,9 @@ github.com/sanskar024/Advanced_chatbot_langgraph
 <span class="tag">Python</span><span class="tag">Pydantic</span><span class="tag">GitHub Actions</span>
 <span class="tag">Docker</span><span class="tag">Slack Webhooks</span>
 </div>
-<a class="p-link" href="https://github.com/sanskar024/-model-regression-detector" target="_blank" rel="noopener">
+<a class="p-link" href="https://github.com/sanskar024/Model-regression-detector" target="_blank" rel="noopener">
 <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-github.com/sanskar024/-model-regression-detector
+github.com/sanskar024/Model-regression-detector
 </a>
 </div>
 
@@ -494,11 +531,57 @@ github.com/sanskar024/GenAi_youtube-chatbot
 </div>
 </section>
 
+<section id="open-source">
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">04 — Open Source</div>
+<h2 class="sec-title">Contributions to upstream projects.</h2>
+</div>
+</div>
+<p class="oss-summary">5 merged pull requests · 3 open upstream pull requests <span>Verified 23 Dec 2026 · AI-assisted contributions</span></p>
+<div class="oss-list">
+<div class="oss-row">
+<div class="oss-info"><h3>Haystack</h3><p>MarkdownHeaderSplitter: support standalone carriage-return line endings without losing heading metadata.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/deepset-ai/haystack/pull/14265" target="_blank" rel="noopener" aria-label="Haystack pull request #14265">PR #14265 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Chunklet</h3><p>Introduced pluggable metric updater strategies for SelfTuningChunker.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/speedyk-005/chunklet-py/pull/116" target="_blank" rel="noopener" aria-label="Chunklet pull request #116">PR #116 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Prompt Test</h3><p>Added cross-provider tool-call normalization and JSON Schema / sequence assertions.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/azidovex/prompt-test/pull/12" target="_blank" rel="noopener" aria-label="Prompt Test pull request #12">PR #12 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Pyrite</h3><p>Published consistent MCP tool annotations from registered permission tiers.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/pyrite-wiki/pyrite/pull/2606" target="_blank" rel="noopener" aria-label="Pyrite pull request #2606">PR #2606 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>OpenBench</h3><p>Implemented self-contained HTML judge reports with output-format handling and escaping.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/415" target="_blank" rel="noopener" aria-label="OpenBench pull request #415">PR #415 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>DeepEval</h3><p>Added ResearchRubrics benchmarking for long-form research reports.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/confident-ai/deepeval/pull/4150" target="_blank" rel="noopener" aria-label="DeepEval pull request #4150">PR #4150 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>DeepEval</h3><p>Improved voice metric and SQLite warning regression tests.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/confident-ai/deepeval/pull/4151" target="_blank" rel="noopener" aria-label="DeepEval pull request #4151">PR #4151 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Multi-Agent Research Assistant</h3><p>Extended RAG ingestion to Jupyter notebooks and EPUB chapters.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/smit45-m/multi-agent-research-assistant/pull/6" target="_blank" rel="noopener" aria-label="Multi-Agent Research Assistant pull request #6">PR #6 ↗</a></div>
+</div>
+</div>
+</div>
+</section>
+
 <section id="skills">
 <div class="wrap reveal">
 <div class="sec-head">
 <div>
-<div class="sec-label">04 — Skills</div>
+<div class="sec-label">05 — Skills</div>
 <h2 class="sec-title">The toolkit.</h2>
 </div>
 </div>
@@ -532,7 +615,7 @@ github.com/sanskar024/GenAi_youtube-chatbot
 <div class="wrap reveal">
 <div class="sec-head">
 <div>
-<div class="sec-label">05 — Education & Certifications</div>
+<div class="sec-label">06 — Education & Certifications</div>
 <h2 class="sec-title">The record.</h2>
 </div>
 </div>
@@ -571,7 +654,7 @@ github.com/sanskar024/GenAi_youtube-chatbot
 
 <footer id="contact">
 <div class="wrap reveal">
-<div class="sec-label">06 — Contact</div>
+<div class="sec-label">07 — Contact</div>
 <h2 class="contact-title">Building an agent system, or just want to talk RAG architecture? Let's talk.</h2>
 <div class="contact-links">
 <a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
