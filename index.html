@@ -201,6 +201,18 @@ padding:18px 20px; line-height:1.85; overflow-x:auto; white-space:pre; margin-to
 .gh-chart-wrap img{display:block; min-width:640px; width:100%; filter:saturate(1.05);}
 .gh-stats-grid{margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:20px;}
 .gh-stats-grid img{width:100%; border-radius:6px; display:block;}
+.gh-languages{min-width:0; border:1px solid var(--line); border-radius:6px; padding:18px; background:var(--ink);}
+.gh-languages h3{font-family:'IBM Plex Mono',monospace; color:var(--paper); font-weight:500; font-size:14px; margin-bottom:14px;}
+.lang-bar{display:flex; height:8px; border-radius:4px; overflow:hidden; background:var(--line);}
+.lang-bar span{height:100%; display:block;}
+.lang-legend{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; list-style:none; padding:0; margin:14px 0;}
+.lang-legend li{display:flex; justify-content:space-between; gap:6px; align-items:center; font-size:12px; color:var(--paper-dim);}
+.lang-legend li>span{display:flex; gap:5px; align-items:center; min-width:0;}
+.lang-dot{display:inline-block; width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+.lang-legend strong{font-family:'IBM Plex Mono',monospace; font-weight:400; color:var(--paper);}
+.lang-note{font-size:11px; line-height:1.5; color:var(--paper-dim);}
+@media(max-width:450px){.lang-legend{grid-template-columns:1fr;}}
+
 .gh-link{
 display:inline-flex; align-items:center; gap:7px; margin-top:22px;
 font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cobalt-dim);
@@ -319,7 +331,18 @@ section{padding:80px 0;}
 </div>
 <div class="gh-stats-grid">
 <img src="https://github-readme-stats.vercel.app/api?username=sanskar024&show_icons=true&theme=dark&bg_color=1B1814&title_color=8FA0E8&text_color=B9B3A4&icon_color=3B5BFF&border_color=282420&hide_border=false" alt="sanskar024's GitHub stats" loading="lazy">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sanskar024&layout=compact&theme=dark&bg_color=1B1814&title_color=8FA0E8&text_color=B9B3A4&border_color=282420&hide_border=false" alt="sanskar024's most used languages" loading="lazy">
+<div class="gh-languages" aria-labelledby="featured-language-title">
+<h3 id="featured-language-title">Featured AI project languages</h3>
+<div class="lang-bar" aria-hidden="true"><span style="width:70.056491%;background:#8fa0e8"></span><span style="width:14.377317%;background:#5fb6ad"></span><span style="width:8.486910%;background:#e2bc69"></span><span style="width:1.416255%;background:#7fa8d9"></span><span style="width:5.663027%;background:#a09b91"></span></div>
+<ul class="lang-legend">
+<li><span><span class="lang-dot" style="background:#8fa0e8" aria-hidden="true"></span>Python</span><strong>70.1%</strong></li>
+<li><span><span class="lang-dot" style="background:#5fb6ad" aria-hidden="true"></span>Go</span><strong>14.4%</strong></li>
+<li><span><span class="lang-dot" style="background:#e2bc69" aria-hidden="true"></span>JavaScript</span><strong>8.5%</strong></li>
+<li><span><span class="lang-dot" style="background:#7fa8d9" aria-hidden="true"></span>TypeScript</span><strong>1.4%</strong></li>
+<li><span><span class="lang-dot" style="background:#a09b91" aria-hidden="true"></span>Other</span><strong>5.7%</strong></li>
+</ul>
+<p class="lang-note">Source-file bytes across six featured AI projects · 23 Dec 2026 snapshot. Excludes data, documentation, dependencies and build artifacts. Other includes PowerShell, CSS, SQL, HTML, Rego and Protocol Buffers.</p>
+</div>
 </div>
 <a class="gh-link" href="https://github.com/sanskar024" target="_blank" rel="noopener">
 <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
