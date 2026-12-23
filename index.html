@@ -176,6 +176,21 @@ padding:18px 20px; line-height:1.85; overflow-x:auto; white-space:pre; margin-to
 .bias-list li{list-style:none; counter-increment:bias; position:relative; padding-left:26px; margin-bottom:10px; color:var(--paper-dim); font-size:14.5px;}
 .bias-list{counter-reset:bias;}
 .bias-list li::before{content:counter(bias); position:absolute; left:0; top:0; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--cobalt-dim);}
+/* ---------- OPEN SOURCE ---------- */
+.oss-summary{color:var(--paper); font-size:15px; margin-bottom:24px;}
+.oss-summary span{display:block; margin-top:6px; color:var(--paper-dim); font-family:'IBM Plex Mono',monospace; font-size:11px;}
+.oss-list{border:1px solid var(--line);}
+.oss-row{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 24px; border-bottom:1px solid var(--line);}
+.oss-row:last-child{border-bottom:0;}
+.oss-info{min-width:0;}
+.oss-info h3{font-family:'Fraunces',serif; font-size:19px; font-weight:500; margin-bottom:5px;}
+.oss-info p{color:var(--paper-dim); font-size:14px; max-width:640px;}
+.oss-meta{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.oss-status{font-family:'IBM Plex Mono',monospace; font-size:11px; border:1px solid var(--line); padding:4px 10px; border-radius:16px;}
+.oss-status.merged{color:var(--sage);}
+.oss-status.open{color:var(--cobalt-dim);}
+.oss-meta .p-link{margin-top:0; white-space:nowrap;}
+@media (max-width:600px){.oss-row{align-items:flex-start; flex-direction:column; gap:12px; padding:20px;}}
 /* ---------- SKILLS ---------- */
 .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:36px 48px;}
 .skill-group-title{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;}
@@ -235,6 +250,7 @@ section{padding:80px 0;}
 <nav class="links">
 <a href="#work">Experience</a>
 <a href="#projects">Projects</a>
+<a href="#open-source">Open Source</a>
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -322,6 +338,26 @@ github.com/sanskar024
 </div>
 </div>
 <div class="projects">
+
+<div class="project">
+<div class="p-top">
+<div class="p-title">Aegis — AI Agent Security Gateway</div>
+<div class="p-when">Dec 2026 — Present</div>
+</div>
+<div class="p-sub">Current project · Policy-enforced tool execution and human approval for AI agents</div>
+<ul class="p-body">
+<li>Building a Go gateway for agent tool invocations with default-deny authorization, tenant-scoped identity and delegation, and embedded Open Policy Agent (OPA) policies.</li>
+<li>Designed a human approval workflow with a React reviewer console, revocable delegations, idempotent execution, and a transactional outbox to prevent duplicate financial settlements.</li>
+<li>Added a tamper-evident audit chain with signed checkpoints and a local LangGraph integration to demonstrate a read, cross-tenant denial, approval, and retry against a synthetic ledger.</li>
+<li>Developing and testing a local prototype using Docker and PostgreSQL; production identity and Kubernetes network enforcement remain unverified.</li>
+</ul>
+<div class="p-stack">
+<span class="tag">Go</span><span class="tag">Python</span><span class="tag">LangGraph</span>
+<span class="tag">MCP</span><span class="tag">OPA</span><span class="tag">PostgreSQL</span>
+<span class="tag">React</span><span class="tag">gRPC</span><span class="tag">Docker</span>
+</div>
+<a class="p-link" href="https://github.com/sanskar024/aegis" target="_blank" rel="noopener">View Aegis on GitHub</a>
+</div>
 
 <div class="project">
 <div class="p-top">
@@ -452,7 +488,7 @@ github.com/sanskar024/Advanced_chatbot_langgraph
 <div class="p-sub">CI/CD-style evaluation pipeline for LLM features</div>
 <ul class="p-body">
 <li>Built a CI/CD-style evaluation pipeline that continuously tests an LLM-powered email classification feature against a golden dataset and blocks deployment of quality regressions before they reach users.</li>
-<li>Curated a 30-case hand-labeled golden dataset spanning 4 categories and deliberate edge cases (ambiguous intent, typos, mixed language, sarcasm), and built a multi-dimensional scorer combining exact-match accuracy with LLM-as-judge summary relevance.</li>
+<li>Curated a 20-case hand-labeled golden dataset spanning 4 categories and deliberate edge cases (ambiguous intent, typos, mixed language, sarcasm), and built a multi-dimensional scorer combining exact-match accuracy with LLM-as-judge summary relevance.</li>
 <li>Designed a diff engine comparing every new run against the last baseline, auto-flagging per-case regressions and improvements with configurable warning (3%) and critical (8%) thresholds.</li>
 <li>Automated the pipeline into a GitHub Actions workflow that runs on every prompt-file PR, posts pass/fail status as a PR comment, generates an HTML diff report, and blocks merges on critical regressions; added rolling 7-run drift detection, Slack alerts, and Docker packaging.</li>
 </ul>
@@ -495,11 +531,57 @@ github.com/sanskar024/GenAi_youtube-chatbot
 </div>
 </section>
 
+<section id="open-source">
+<div class="wrap reveal">
+<div class="sec-head">
+<div>
+<div class="sec-label">04 — Open Source</div>
+<h2 class="sec-title">Contributions to upstream projects.</h2>
+</div>
+</div>
+<p class="oss-summary">5 merged pull requests · 3 open upstream pull requests <span>Verified 23 Dec 2026 · AI-assisted contributions</span></p>
+<div class="oss-list">
+<div class="oss-row">
+<div class="oss-info"><h3>Haystack</h3><p>MarkdownHeaderSplitter: support standalone carriage-return line endings without losing heading metadata.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/deepset-ai/haystack/pull/14265" target="_blank" rel="noopener" aria-label="Haystack pull request #14265">PR #14265 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Chunklet</h3><p>Introduced pluggable metric updater strategies for SelfTuningChunker.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/speedyk-005/chunklet-py/pull/116" target="_blank" rel="noopener" aria-label="Chunklet pull request #116">PR #116 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Prompt Test</h3><p>Added cross-provider tool-call normalization and JSON Schema / sequence assertions.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/azidovex/prompt-test/pull/12" target="_blank" rel="noopener" aria-label="Prompt Test pull request #12">PR #12 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Pyrite</h3><p>Published consistent MCP tool annotations from registered permission tiers.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/pyrite-wiki/pyrite/pull/2606" target="_blank" rel="noopener" aria-label="Pyrite pull request #2606">PR #2606 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>OpenBench</h3><p>Implemented self-contained HTML judge reports with output-format handling and escaping.</p></div>
+<div class="oss-meta"><span class="oss-status merged">Merged</span><a class="p-link" href="https://github.com/lakshaychhaba0001-sys/openbench-ai/pull/415" target="_blank" rel="noopener" aria-label="OpenBench pull request #415">PR #415 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>DeepEval</h3><p>Added ResearchRubrics benchmarking for long-form research reports.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/confident-ai/deepeval/pull/4150" target="_blank" rel="noopener" aria-label="DeepEval pull request #4150">PR #4150 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>DeepEval</h3><p>Improved voice metric and SQLite warning regression tests.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/confident-ai/deepeval/pull/4151" target="_blank" rel="noopener" aria-label="DeepEval pull request #4151">PR #4151 ↗</a></div>
+</div>
+<div class="oss-row">
+<div class="oss-info"><h3>Multi-Agent Research Assistant</h3><p>Extended RAG ingestion to Jupyter notebooks and EPUB chapters.</p></div>
+<div class="oss-meta"><span class="oss-status open">Open</span><a class="p-link" href="https://github.com/smit45-m/multi-agent-research-assistant/pull/6" target="_blank" rel="noopener" aria-label="Multi-Agent Research Assistant pull request #6">PR #6 ↗</a></div>
+</div>
+</div>
+</div>
+</section>
+
 <section id="skills">
 <div class="wrap reveal">
 <div class="sec-head">
 <div>
-<div class="sec-label">04 — Skills</div>
+<div class="sec-label">05 — Skills</div>
 <h2 class="sec-title">The toolkit.</h2>
 </div>
 </div>
@@ -533,7 +615,7 @@ github.com/sanskar024/GenAi_youtube-chatbot
 <div class="wrap reveal">
 <div class="sec-head">
 <div>
-<div class="sec-label">05 — Education & Certifications</div>
+<div class="sec-label">06 — Education & Certifications</div>
 <h2 class="sec-title">The record.</h2>
 </div>
 </div>
@@ -572,7 +654,7 @@ github.com/sanskar024/GenAi_youtube-chatbot
 
 <footer id="contact">
 <div class="wrap reveal">
-<div class="sec-label">06 — Contact</div>
+<div class="sec-label">07 — Contact</div>
 <h2 class="contact-title">Building an agent system, or just want to talk RAG architecture? Let's talk.</h2>
 <div class="contact-links">
 <a href="mailto:sanskargupta008009@gmail.com">sanskargupta008009@gmail.com</a>
